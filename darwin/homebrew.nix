@@ -16,6 +16,7 @@
     };
 
     casks = [
+      "anomaly-hex"
       "antigravity"
       "battle-net"
       "brave-browser"
