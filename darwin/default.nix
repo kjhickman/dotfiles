@@ -29,7 +29,7 @@
     dock.autohide-delay = 0.0;
     dock.orientation = "bottom";
     dock.persistent-apps = [
-      "/Applications/Google Chrome.app"
+      "/Applications/Ladybird.app"
       "/Applications/Obsidian.app"
       "/Applications/Rex.app"
     ];
