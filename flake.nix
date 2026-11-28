@@ -11,6 +11,10 @@
       url = "github:DietrichGebert/ponytail/v4.13.0";
       flake = false;
     };
+    humanizer = {
+      url = "github:blader/humanizer/v4.0.0";
+      flake = false;
+    };
 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
