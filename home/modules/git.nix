@@ -24,11 +24,12 @@
       tag.sort = "version:refname";
 
       alias.backdate = "!f() { GIT_AUTHOR_DATE=\"$(date -d \"$1\")\" GIT_COMMITTER_DATE=\"$(date -d \"$1\")\" git commit -m \"$2\"; }; f";
+      # Plain `git diff` stays a patch for agents and `git apply`; `git dft` uses difftastic.
+      alias.dft = "-c diff.external=difft diff";
 
       diff = {
         algorithm = "histogram";
         colorMoved = "plain";
-        external = "difft";
         mnemonicPrefix = true;
         renames = true;
       };
