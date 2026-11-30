@@ -21,34 +21,38 @@
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, nix-homebrew, home-manager, nixos-wsl, ... }: {
+  outputs = inputs@{ self, nix-darwin, nixpkgs, nix-homebrew, home-manager, nixos-wsl, ... }:
+  let
+    # User account and Home Manager setup shared by both systems.
+    mkHome = home: {
+      users.users.kyle = {
+        name = "kyle";
+        inherit home;
+      };
+
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        backupFileExtension = "bak";
+        extraSpecialArgs = { inherit inputs; };
+        users.kyle = {
+          imports = [ ./home ];
+          home = {
+            username = "kyle";
+            homeDirectory = home;
+          };
+        };
+      };
+    };
+  in {
     darwinConfigurations."macos" = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       specialArgs = { inherit inputs; };
-      modules = [ 
+      modules = [
         ./darwin
         nix-homebrew.darwinModules.nix-homebrew
         home-manager.darwinModules.home-manager
-        {
-          users.users.kyle = {
-            name = "kyle";
-            home = "/Users/kyle";
-          };
-
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "bak";
-            extraSpecialArgs = { inherit inputs; };
-            users.kyle = { config, pkgs, ... }: {
-              imports = [ ./home ];
-              home = {
-                username = "kyle";
-                homeDirectory = "/Users/kyle";
-              };
-            };
-          };
-        }
+        (mkHome "/Users/kyle")
       ];
     };
 
@@ -59,26 +63,7 @@
         ./wsl
         nixos-wsl.nixosModules.wsl
         home-manager.nixosModules.home-manager
-        {
-          users.users.kyle = {
-            name = "kyle";
-            home = "/home/kyle";
-          };
-
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "bak";
-            extraSpecialArgs = { inherit inputs; };
-            users.kyle = { config, pkgs, ... }: {
-              imports = [ ./home ];
-              home = {
-                username = "kyle";
-                homeDirectory = "/home/kyle";
-              };
-            };
-          };
-        }
+        (mkHome "/home/kyle")
       ];
     };
   };
