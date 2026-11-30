@@ -1,10 +1,15 @@
-{ lib, stdenvNoCC, fetchurl }:
+{
+  lib,
+  stdenvNoCC,
+  fetchurl,
+}:
 
 # Prebuilt binaries pinned in sources.json; run ./update.sh to move to the latest stable release.
 let
   sources = lib.importJSON ./sources.json;
-  source = sources.targets.${stdenvNoCC.hostPlatform.system}
-    or (throw "browse: no build for ${stdenvNoCC.hostPlatform.system}");
+  source =
+    sources.targets.${stdenvNoCC.hostPlatform.system}
+      or (throw "browse: no build for ${stdenvNoCC.hostPlatform.system}");
 in
 stdenvNoCC.mkDerivation {
   pname = "browse";

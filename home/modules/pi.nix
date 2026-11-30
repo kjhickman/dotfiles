@@ -1,32 +1,39 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   settingsFile = "${config.home.homeDirectory}/.pi/agent/settings.json";
-  managedSettingsFile = pkgs.writeText "pi-settings.json" (builtins.toJSON {
-    defaultProvider = "openai-codex";
-    defaultModel = "gpt-5.6-sol";
-    defaultTools = [
-      "read"
-      "bash"
-      "edit"
-      "write"
-      "grep"
-      "find"
-      "ls"
-    ];
-    packages = [
-      "npm:@juicesharp/rpiv-todo@2.9.0"
-      "npm:@juicesharp/rpiv-ask-user-question@2.9.0"
-      "npm:@narumitw/pi-btw@0.57.0"
-      "npm:@narumitw/pi-plan-mode@0.56.0"
-      "npm:@zenspc/pi-pstack@0.5.0"
-      "npm:pi-catppuccin@0.1.0"
-      "npm:pi-subagents@0.64.0"
-      "npm:pi-web-access@0.27.0"
-    ];
-    quietStartup = true;
-    theme = "catppuccin-frappe";
-  });
+  managedSettingsFile = pkgs.writeText "pi-settings.json" (
+    builtins.toJSON {
+      defaultProvider = "openai-codex";
+      defaultModel = "gpt-5.6-sol";
+      defaultTools = [
+        "read"
+        "bash"
+        "edit"
+        "write"
+        "grep"
+        "find"
+        "ls"
+      ];
+      packages = [
+        "npm:@juicesharp/rpiv-todo@2.9.0"
+        "npm:@juicesharp/rpiv-ask-user-question@2.9.0"
+        "npm:@narumitw/pi-btw@0.57.0"
+        "npm:@narumitw/pi-plan-mode@0.56.0"
+        "npm:@zenspc/pi-pstack@0.5.0"
+        "npm:pi-catppuccin@0.1.0"
+        "npm:pi-subagents@0.64.0"
+        "npm:pi-web-access@0.27.0"
+      ];
+      quietStartup = true;
+      theme = "catppuccin-frappe";
+    }
+  );
   updateSettings = pkgs.writeShellScript "update-pi-settings" ''
     set -euo pipefail
 

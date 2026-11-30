@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   dotnetup = pkgs.callPackage ../../pkgs/dotnetup.nix { };
@@ -11,7 +16,8 @@ in
 
   home.sessionVariables = {
     DOTNET_DOTNETUP_DATA_DIR = dotnetupDataDir;
-  } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+  }
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
     # .NET reads every file in these dirs, which is how it trusts the ASP.NET dev cert.
     SSL_CERT_DIR = "/etc/ssl/certs:/etc/pki/tls/certs:${config.home.homeDirectory}/.aspnet/dev-certs/trust";
     # OpenSSL tools like curl only find certs in a dir through hash links, which NixOS doesn't create, so give them the bundle file.

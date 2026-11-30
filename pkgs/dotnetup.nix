@@ -1,4 +1,12 @@
-{ lib, stdenv, fetchurl, writeShellApplication, autoPatchelfHook, coreutils, openssl }:
+{
+  lib,
+  stdenv,
+  fetchurl,
+  writeShellApplication,
+  autoPatchelfHook,
+  coreutils,
+  openssl,
+}:
 
 let
   version = "0.3.0-preview.1.26554.3";
@@ -12,8 +20,9 @@ let
       hash = "sha256-VGqhfD/in3EaF8/XvjoN46Xj6/SXC4WuxN1j4o7vHE4=";
     };
   };
-  asset = assets.${stdenv.hostPlatform.system}
-    or (throw "dotnetup: no build for ${stdenv.hostPlatform.system}");
+  asset =
+    assets.${stdenv.hostPlatform.system}
+      or (throw "dotnetup: no build for ${stdenv.hostPlatform.system}");
 
   download = fetchurl {
     url = "https://ci.dot.net/public/dotnetup/${version}/${asset.name}";

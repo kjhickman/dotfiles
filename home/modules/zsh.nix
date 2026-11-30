@@ -1,4 +1,9 @@
-{ lib, pkgs, config, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 let
   sharedAliases = import ../shell/aliases.nix;
   sharedAbbrs = import ../shell/abbrs.nix;

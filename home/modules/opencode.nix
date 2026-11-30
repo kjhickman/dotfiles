@@ -18,11 +18,13 @@ in
       ];
       disabled_providers = [ "opencode" ];
 
-      permissions = [{
-        action = "browse_*";
-        resource = "*";
-        effect = "ask";
-      }];
+      permissions = [
+        {
+          action = "browse_*";
+          resource = "*";
+          effect = "ask";
+        }
+      ];
 
       agents.build.color = "#b4befe";
       agents.plan.color = "#cba6f7";

@@ -10,5 +10,6 @@
   home.file.".agents/skills/ponytail-review".source = "${inputs.ponytail}/skills/ponytail-review";
   home.file.".agents/skills/ponytail-audit".source = "${inputs.ponytail}/skills/ponytail-audit";
   home.file.".agents/skills/humanizer/SKILL.md".source = "${inputs.humanizer}/SKILL.md";
-  home.file.".agents/skills/humanizer/agents/openai.yaml".source = "${inputs.humanizer}/agents/openai.yaml";
+  home.file.".agents/skills/humanizer/agents/openai.yaml".source =
+    "${inputs.humanizer}/agents/openai.yaml";
 }
