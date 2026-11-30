@@ -4,7 +4,7 @@
 
 #### Clone repository
 ```
-git clone https://github.com/kjhickman/dotfiles.git nix
+git clone https://github.com/kjhickman/dotfiles.git ~/repos/dotfiles
 ```
 
 #### Install nix
@@ -22,5 +22,5 @@ xcode-select --install
 
 #### First Rebuild
 ```
-nix run nix-darwin -- switch --flake ~/nix#macos
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/repos/dotfiles#macos
 ```
