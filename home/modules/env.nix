@@ -15,6 +15,7 @@ in
     "${configHome}/.dotnet/tools"
     "${home}/.dotnet/tools"
     "${dataHome}/cargo/bin"
+    "${dataHome}/go/bin"
     "${home}/.aspire/bin"
   ];
 
