@@ -3,6 +3,7 @@
 {
   imports = [
     ../system/codex.nix
+    ./container.nix
     ./homebrew.nix
   ];
 
