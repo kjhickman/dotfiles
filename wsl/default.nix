@@ -1,7 +1,10 @@
 { config, lib, pkgs, inputs, ... }:
 
 {
-  imports = [ ../system/codex.nix ];
+  imports = [
+    ../system/codex.nix
+    ../system/nix.nix
+  ];
 
   wsl.enable = true;
   wsl.defaultUser = "kyle";
@@ -72,10 +75,6 @@
     libxfixes
     libxrandr
   ];
-
-  nixpkgs.config.allowUnfree = true;
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "24.05";
 }

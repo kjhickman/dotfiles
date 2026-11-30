@@ -3,6 +3,7 @@
 {
   imports = [
     ../system/codex.nix
+    ../system/nix.nix
     ./container.nix
     ./homebrew.nix
   ];
@@ -11,10 +12,6 @@
   networking.computerName = "Kyle's MacBook Pro";
   system.defaults.smb.NetBIOSName = "dalaran";
   system.primaryUser = "kyle";
-
-  # Nix settings
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = "nix-command flakes";
 
   # Darwin-specific abbreviations
   programs.fish.shellAbbrs = {
