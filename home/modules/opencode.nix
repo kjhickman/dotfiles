@@ -29,6 +29,14 @@ in
       agents.build.color = "#b4befe";
       agents.plan.color = "#cba6f7";
 
+      agents.general.permissions = [
+        {
+          action = "subagent";
+          resource = "*";
+          effect = "allow";
+        }
+      ];
+
       agents.ask = {
         mode = "primary";
         color = "#89b4fa";
