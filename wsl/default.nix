@@ -18,13 +18,11 @@
 
   environment.systemPackages = [
     pkgs.wget # needed for VSCode remote
-    pkgs.docker
     pkgs.gcc
   ];
 
   virtualisation.docker = {
     enable = true;
-    enableOnBoot = true;
     autoPrune.enable = true;
   };
 
