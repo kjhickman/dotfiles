@@ -7,6 +7,8 @@ This is my personal Nix flake for macOS and NixOS-WSL machines.
 - `flake.nix` defines `darwinConfigurations.macos` and `nixosConfigurations.wsl`.
 - `darwin/` contains nix-darwin system settings and Homebrew packages.
 - `wsl/` contains NixOS-WSL system settings.
+- `system/` contains system settings shared by `darwin/` and `wsl/`.
+- `pkgs/` contains custom package derivations.
 - `home/` contains shared Home Manager config; `home/modules/*.nix` are imported automatically by `home/default.nix`.
 - `home/shell/` contains shared shell aliases and abbreviations.
 
