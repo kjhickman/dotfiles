@@ -28,7 +28,6 @@ in
     AWS_SHARED_CREDENTIALS_FILE = "${configHome}/aws/credentials";
     DOCKER_CONFIG = "${configHome}/docker";
     DOTNET_CLI_HOME = "${configHome}";
-    BUN_INSTALL_DIR = "${configHome}/bun";
     LEDGER_FILE = "${home}/repos/ledger/master.journal";
   };
 }
