@@ -4,6 +4,10 @@
   programs.git = {
     enable = true;
     signing.format = "openpgp";
+    ignores = [
+      ".DS_Store"
+      "**/.claude/settings.local.json"
+    ];
     settings = {
       user = {
         name = "Kyle Hickman";
@@ -14,7 +18,6 @@
       commit.verbose = true;
       core.editor = "edit";
       core.autocrlf = "input";
-      core.excludesfile = "~/.gitignore";
       core.fileMode = false;
       help.autocorrect = "prompt";
       init.defaultBranch = "main";
