@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   browse = pkgs.callPackage ../../pkgs/browse { };
@@ -17,13 +17,6 @@ in
         "claude-agent"
       ];
       disabled_providers = [ "opencode" ];
-
-      mcp.servers.browse = {
-        type = "local";
-        command = [ (lib.getExe browse) "mcp" ];
-        cwd = "~";
-        pool = true;
-      };
 
       permissions = [{
         action = "browse_*";
