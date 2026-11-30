@@ -68,6 +68,7 @@ in
         thinking = "hide";
       };
       animations = true;
+      attention.sound = true;
     };
   };
 }
