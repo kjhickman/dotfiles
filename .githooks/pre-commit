@@ -1,0 +1,8 @@
+#!/bin/sh
+# Format staged .nix files; abort if anything changed so you can review and re-add.
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.nix')
+[ -n "$files" ] || exit 0
+nix fmt -- --fail-on-change $files || {
+  echo "pre-commit: reformatted files; review, git add, and commit again." >&2
+  exit 1
+}
