@@ -7,15 +7,13 @@
     user = "kyle";
   };
 
+  # Rebuilds only install and zap; run `brew upgrade` to upgrade.
+  # Leave casks with `auto_updates true` (Docker, Chrome, Zoom, ...) to their own updaters.
+  environment.variables.HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
+
   homebrew = {
     enable = true;
-    onActivation = {
-      cleanup = "zap";
-      autoUpdate = true;
-      upgrade = true;
-      # Leave casks with `auto_updates true` (Docker, Chrome, Zoom, ...) to their own updaters.
-      extraEnv.HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
-    };
+    onActivation.cleanup = "zap";
 
     casks = [
       "anomaly-hex"
