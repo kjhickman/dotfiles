@@ -1,4 +1,4 @@
-{ pkgs, inputs, brew, ... }:
+{ inputs, ... }:
 
 {
   imports = [

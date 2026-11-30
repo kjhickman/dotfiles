@@ -21,7 +21,7 @@
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, nix-homebrew, home-manager, nixos-wsl, ... }:
+  outputs = inputs@{ nix-darwin, nixpkgs, nix-homebrew, home-manager, nixos-wsl, ... }:
   let
     # User account and Home Manager setup shared by both systems.
     mkHome = home: {
