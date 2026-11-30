@@ -39,11 +39,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "bak";
-            extraSpecialArgs = {
-              inherit inputs;
-              isDarwin = true;
-              isWsl = false;
-            };
+            extraSpecialArgs = { inherit inputs; };
             users.kyle = { config, pkgs, ... }: {
               imports = [ ./home ];
               home = {
@@ -73,11 +69,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             backupFileExtension = "bak";
-            extraSpecialArgs = {
-              inherit inputs;
-              isDarwin = false;
-              isWsl = true;
-            };
+            extraSpecialArgs = { inherit inputs; };
             users.kyle = { config, pkgs, ... }: {
               imports = [ ./home ];
               home = {

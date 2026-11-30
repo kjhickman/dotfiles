@@ -1,6 +1,6 @@
-{ lib, isWsl, ... }:
+{ lib, pkgs, ... }:
 
-lib.mkIf (!isWsl) {
+lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   programs.ghostty = {
     # Install with Homebrew on macOS
     package = null;
