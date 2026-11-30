@@ -13,7 +13,7 @@
     gsave = "git add -A && git commit -m 'wip'";
     gundo = "git reset HEAD~1 --mixed";
 
-    tf = "terraform";
+    tf = "tofu";
     oc = "opencode";
     agy = "agy --dangerously-skip-permissions";
   };
