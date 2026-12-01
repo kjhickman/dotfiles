@@ -20,6 +20,7 @@
       "bitwarden"
       "brave-browser"
       "chatgpt"
+      "claude"
       "discord"
       "docker-desktop"
       "font-jetbrains-mono-nerd-font"
