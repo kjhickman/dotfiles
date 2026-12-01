@@ -29,7 +29,7 @@
       "ghostty"
       "google-chrome"
       "google-drive"
-      "grok-build"
+      "grok-build-app"
       "jetbrains-toolbox"
       "mullvad-vpn"
       "obsidian"
