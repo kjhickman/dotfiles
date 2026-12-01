@@ -8,6 +8,12 @@ in
 
   programs.opencode = {
     enable = true;
+    context = ''
+      # Harness
+
+      - Subagents always run in the background. When a skill says to run them in the foreground or wait for them, spawn them all, end your turn, and combine their results once every one has reported. Never do a subagent's work inline instead.
+      - The shell is zsh, where `''${PIPESTATUS[0]}` is empty. When a command's exit status matters, write its output to a file and read `$?` before trimming it, or use `''${pipestatus[1]}`.
+    '';
     settings = {
       enabled_providers = [
         "openai"
