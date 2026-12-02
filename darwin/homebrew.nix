@@ -30,6 +30,7 @@
       "ghostty"
       "google-chrome"
       "google-drive"
+      "grok-bot"
       "grok-build-app"
       "jetbrains-toolbox"
       "mullvad-vpn"
