@@ -1,9 +1,10 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   home = config.home.homeDirectory;
   configHome = config.xdg.configHome;
   dataHome = config.xdg.dataHome;
   cacheHome = config.xdg.cacheHome;
+  tfPluginCache = "${cacheHome}/tofu/plugin-cache";
 in
 {
   xdg.enable = true;
@@ -29,5 +30,12 @@ in
     DOCKER_CONFIG = "${configHome}/docker";
     DOTNET_CLI_HOME = "${configHome}";
     LEDGER_FILE = "${home}/repos/ledger/master.journal";
+    # Share provider downloads across tofu/terraform working dirs.
+    TF_PLUGIN_CACHE_DIR = tfPluginCache;
   };
+
+  # tofu/terraform ignore the plugin cache unless the directory already exists.
+  home.activation.createTfPluginCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p ${lib.escapeShellArg tfPluginCache}
+  '';
 }

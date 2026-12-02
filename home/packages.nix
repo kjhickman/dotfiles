@@ -62,7 +62,6 @@ in
       # misc
       hledger
       hledger-ui
-      hledger-web
       fastchess
       stockfish
     ]

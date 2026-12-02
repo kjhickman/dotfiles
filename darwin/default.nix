@@ -43,6 +43,21 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # The default Sunday 03:15 slot is missed while the laptop sleeps, and
+  # frequent rebuilds reschedule it, so GC never ran. Run daily at midday.
+  nix.gc.interval = [
+    {
+      Hour = 12;
+      Minute = 0;
+    }
+  ];
+  nix.optimise.interval = [
+    {
+      Hour = 12;
+      Minute = 30;
+    }
+  ];
+
   # System metadata
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
   system.stateVersion = 5;
