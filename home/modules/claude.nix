@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 
 {
   programs.claude-code = {
@@ -9,5 +9,7 @@
     settings = {
       autoUpdate = false;
     };
+
+    plugins.pstack = "${inputs.cursor-plugins}/harness/pstack/claude-code";
   };
 }

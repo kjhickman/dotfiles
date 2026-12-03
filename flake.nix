@@ -17,6 +17,10 @@
       url = "github:blader/humanizer/v4.0.0";
       flake = false;
     };
+    cursor-plugins = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
