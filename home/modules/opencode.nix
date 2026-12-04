@@ -32,38 +32,40 @@ in
             budget = "large";
             roles =
               let
-                code = "github-copilot/gpt-6.2-sol#xhigh";
-                judgment = "claude-agent/opus#xhigh";
+                fast = "claude-agent/haiku#xhigh";
+                workhorse = "claude-agent/opus#xhigh";
+                deep = "claude-agent/fable#xhigh";
+                alt = "github-copilot/gemini-4-neon#xhigh";
               in
               {
-                "feature, refactoring" = code;
-                "bug-fix" = code;
-                "perf-issue" = code;
-                "hillclimb" = code;
-                "judgment and prose" = judgment;
-                "hardest tasks" = judgment;
-                "how explorer" = code;
-                "how explainer" = judgment;
-                "why investigators" = code;
-                "why synthesizer" = judgment;
-                "reflect tooling" = code;
-                "reflect judgment, divergent, synthesizer" = judgment;
+                "feature, refactoring" = workhorse;
+                "bug-fix" = workhorse;
+                "perf-issue" = workhorse;
+                "hillclimb" = workhorse;
+                "judgment and prose" = workhorse;
+                "hardest tasks" = deep;
+                "how explorer" = fast;
+                "how explainer" = workhorse;
+                "why investigators" = workhorse;
+                "why synthesizer" = workhorse;
+                "reflect tooling" = fast;
+                "reflect judgment, divergent, synthesizer" = workhorse;
                 "arena runners" = [
-                  judgment
-                  code
+                  workhorse
+                  alt
                 ];
                 "arena cross-judge pool" = [
-                  judgment
-                  code
+                  alt
+                  workhorse
                 ];
-                "swarm workers" = code;
+                "swarm workers" = fast;
                 "architect runners" = [
-                  judgment
-                  code
+                  workhorse
+                  alt
                 ];
                 "interrogate reviewers" = [
-                  judgment
-                  code
+                  deep
+                  alt
                 ];
               };
           };
