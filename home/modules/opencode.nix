@@ -24,6 +24,57 @@ in
       ];
       disabled_providers = [ "opencode" ];
 
+      # Unofficial OpenCode port of pstack: https://github.com/martinthommesen/opencode-pstack
+      plugins = [
+        {
+          package = "opencode-pstack@0.1.1";
+          options = {
+            budget = "large";
+            roles =
+              let
+                code = "github-copilot/gpt-6.2-sol#xhigh";
+                judgment = "claude-agent/opus#xhigh";
+              in
+              {
+                "feature, refactoring" = code;
+                "bug-fix" = code;
+                "perf-issue" = code;
+                "hillclimb" = code;
+                "judgment and prose" = judgment;
+                "hardest tasks" = judgment;
+                "how explorer" = code;
+                "how explainer" = judgment;
+                "why investigators" = code;
+                "why synthesizer" = judgment;
+                "reflect tooling" = code;
+                "reflect judgment, divergent, synthesizer" = judgment;
+                "arena runners" = [
+                  judgment
+                  code
+                ];
+                "arena cross-judge pool" = [
+                  judgment
+                  code
+                ];
+                "swarm workers" = code;
+                "architect runners" = [
+                  judgment
+                  code
+                ];
+                "interrogate reviewers" = [
+                  judgment
+                  code
+                ];
+              };
+          };
+        }
+      ];
+
+      experimental = {
+        subagent_depth = 3;
+        todo = true;
+      };
+
       permissions = [
         {
           action = "browse_*";
