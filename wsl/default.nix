@@ -6,6 +6,8 @@
     ../system/nix.nix
   ];
 
+  networking.hostName = "lordaeron-nixos";
+
   wsl.enable = true;
   wsl.defaultUser = "kyle";
   wsl.wslConf.automount.mountFsTab = true;
