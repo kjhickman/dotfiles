@@ -14,6 +14,7 @@ in
       - Subagents always run in the background. When a skill says to run them in the foreground or wait for them, spawn them all, end your turn, and combine their results once every one has reported. Never do a subagent's work inline instead.
       - The shell is zsh, where `''${PIPESTATUS[0]}` is empty. When a command's exit status matters, write its output to a file and read `$?` before trimming it, or use `''${pipestatus[1]}`.
       - zsh doesn't word-split unquoted variables. Pass a list as an array (`args=(a b); cmd "''${args[@]}"`) or split it explicitly with `''${=var}`. `status` is a read-only zsh variable, so name exit-code variables something else, such as `rc`.
+      - `python3` comes from Nix and its site-packages are read-only, so `pip install` fails. For Python packages, use `uv run --with <pkg>`, `uvx <tool>`, or a uv project.
     ''
     + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       - `stat` is GNU coreutils and `sed` is BSD: use `stat -c` and `sed -i '''`.

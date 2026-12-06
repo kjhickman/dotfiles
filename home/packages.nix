@@ -55,6 +55,7 @@ in
       stylua
       # terraform
       opentofu
+      python3
       typescript
       uv
       zig
