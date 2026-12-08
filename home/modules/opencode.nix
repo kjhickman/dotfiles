@@ -42,7 +42,7 @@ in
                 "bug-fix" = workhorse;
                 "perf-issue" = workhorse;
                 "hillclimb" = workhorse;
-                "judgment and prose" = workhorse;
+                "judgment and prose" = deep;
                 "hardest tasks" = deep;
                 "how explorer" = fast;
                 "how explainer" = workhorse;
