@@ -65,6 +65,9 @@ in
       fastchess
       stockfish
     ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+      (callPackage ../pkgs/cutechess.nix { })
+    ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       xdg-utils
     ];
