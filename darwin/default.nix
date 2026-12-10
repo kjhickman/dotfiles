@@ -43,6 +43,13 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # Copy Nix-installed apps into ~/Applications/Home Manager Apps instead of
+  # symlinking them; Spotlight and Launchpad ignore symlinked app bundles.
+  home-manager.users.kyle.targets.darwin = {
+    linkApps.enable = false;
+    copyApps.enable = true;
+  };
+
   # The default Sunday 03:15 slot is missed while the laptop sleeps, and
   # frequent rebuilds reschedule it, so GC never ran. Run daily at midday.
   nix.gc.interval = [
