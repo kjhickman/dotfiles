@@ -28,8 +28,6 @@
     dock.orientation = "bottom";
     dock.persistent-apps = [
       "/Applications/Google Chrome.app"
-      "/Applications/Obsidian.app"
-      "/Applications/Rex.app"
     ];
     dock.show-recents = false;
     finder.FXPreferredViewStyle = "clmv";
