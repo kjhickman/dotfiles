@@ -15,6 +15,7 @@
 
     tf = "tofu";
     oc = "opencode";
+    ocn = "opencode-native";
     agy = "agy --dangerously-skip-permissions";
   };
 }
