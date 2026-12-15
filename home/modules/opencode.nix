@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   browse = pkgs.callPackage ../../pkgs/browse { };
@@ -28,6 +33,11 @@ in
         "claude-agent"
       ];
       disabled_providers = [ "opencode" ];
+
+      providers.claude-agent.settings.configDir = [
+        "${config.xdg.configHome}/claude"
+        "${config.xdg.configHome}/claude-personal"
+      ];
 
       # Unofficial OpenCode port of pstack: https://github.com/martinthommesen/opencode-pstack
       plugins = [
