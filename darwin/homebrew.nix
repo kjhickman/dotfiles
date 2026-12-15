@@ -36,6 +36,7 @@
       "mullvad-vpn"
       "obsidian"
       "opencode-desktop"
+      "passenger-ide"
       "qbittorrent"
       "slack"
       "steam"
