@@ -9,6 +9,8 @@ let
     prune-tests = ../skills/prune-tests;
     # Vendored untangle-codebase from https://github.com/caldoai/skills/tree/main/skills/untangle-codebase
     untangle-codebase = ../skills/untangle-codebase;
+    # Vendored socratic-tutor from https://github.com/janestreet/agent_skills/tree/master/socratic-tutor
+    socratic-tutor = ../skills/socratic-tutor;
     # Adapted from https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
     # (with skills/productivity/grilling merged in), asking via the question tool.
     grill-me = ../skills/grill-me;
