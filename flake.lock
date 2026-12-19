@@ -178,6 +178,22 @@
         "type": "github"
       }
     },
+    "pstack": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797694907,
+        "narHash": "sha256-ieVGwZXldgI3xVu8G/Xs5ARFq5Gjkn3YKqKAw48rQ1s=",
+        "owner": "backnotprop",
+        "repo": "pstack",
+        "rev": "b5041504c48fc9b357237d79e1fb6ebcbfe277ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "backnotprop",
+        "repo": "pstack",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "cursor-plugins": "cursor-plugins",
@@ -187,7 +203,8 @@
         "nix-homebrew": "nix-homebrew",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "ponytail": "ponytail"
+        "ponytail": "ponytail",
+        "pstack": "pstack"
       }
     }
   },

@@ -21,6 +21,10 @@
       url = "github:cursor/plugins";
       flake = false;
     };
+    pstack = {
+      url = "github:backnotprop/pstack";
+      flake = false;
+    };
 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
