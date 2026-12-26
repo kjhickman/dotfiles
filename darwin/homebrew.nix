@@ -39,6 +39,7 @@
       "opencode-desktop"
       "passenger-ide"
       "qbittorrent"
+      "rex-app"
       "slack"
       "steam"
       "visual-studio-code"
