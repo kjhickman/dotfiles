@@ -31,6 +31,7 @@ in
       coreutils
       eza
       difftastic
+      jq
       neovim
       nixd
       prmt
