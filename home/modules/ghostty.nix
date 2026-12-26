@@ -6,9 +6,6 @@ lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     package = null;
 
     enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
-    enableFishIntegration = true;
 
     settings = {
       # Behavior settings

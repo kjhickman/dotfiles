@@ -40,29 +40,6 @@
       nixos-wsl,
       ...
     }:
-    let
-      # User account and Home Manager setup shared by both systems.
-      mkHome = home: {
-        users.users.kyle = {
-          name = "kyle";
-          inherit home;
-        };
-
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          backupFileExtension = "bak";
-          extraSpecialArgs = { inherit inputs; };
-          users.kyle = {
-            imports = [ ./home ];
-            home = {
-              username = "kyle";
-              homeDirectory = home;
-            };
-          };
-        };
-      };
-    in
     {
       darwinConfigurations."macos" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
@@ -71,7 +48,6 @@
           ./darwin
           nix-homebrew.darwinModules.nix-homebrew
           home-manager.darwinModules.home-manager
-          (mkHome "/Users/kyle")
         ];
       };
 
@@ -82,7 +58,6 @@
           ./wsl
           nixos-wsl.nixosModules.wsl
           home-manager.nixosModules.home-manager
-          (mkHome "/home/kyle")
         ];
       };
 

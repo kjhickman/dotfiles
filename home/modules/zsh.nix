@@ -4,10 +4,6 @@
   config,
   ...
 }:
-let
-  sharedAliases = import ../shell/aliases.nix;
-  sharedAbbrs = import ../shell/abbrs.nix;
-in
 {
   programs.zsh = {
     enable = true;
@@ -16,8 +12,6 @@ in
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
-
-    shellAliases = sharedAliases.aliases // sharedAbbrs.abbrs;
 
     initContent = ''
       # Case-insensitive completion matching.

@@ -3,6 +3,7 @@
 {
   imports = [
     ../system/codex.nix
+    ../system/home-manager.nix
     ../system/nix.nix
     ./container.nix
     ./homebrew.nix
@@ -12,12 +13,12 @@
   networking.computerName = "Kyle's MacBook Pro";
   system.defaults.smb.NetBIOSName = "dalaran";
   system.primaryUser = "kyle";
+  users.users.kyle.home = "/Users/kyle";
 
   # Darwin-specific abbreviations
   programs.fish.shellAbbrs = {
     nsw = "sudo darwin-rebuild switch --flake ~/repos/dotfiles#macos";
   };
-  programs.zsh.enable = true;
   programs.fish.enable = true;
 
   # System defaults

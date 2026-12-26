@@ -1,4 +1,4 @@
-{
+let
   abbrs = {
     # Git
     gs = "git status";
@@ -18,4 +18,16 @@
     ocn = "opencode-native";
     agy = "agy --dangerously-skip-permissions";
   };
+in
+{
+  home.shellAliases = {
+    cat = "bat";
+    ls = "eza";
+    cp = "cp -i";
+    mv = "mv -i";
+    rm = "rm -I";
+  };
+
+  programs.fish.shellAbbrs = abbrs;
+  programs.zsh.shellAliases = abbrs;
 }

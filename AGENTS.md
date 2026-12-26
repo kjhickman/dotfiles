@@ -10,7 +10,7 @@ This is my personal Nix flake for macOS and NixOS-WSL machines.
 - `system/` contains system settings shared by `darwin/` and `wsl/`.
 - `pkgs/` contains custom package derivations.
 - `home/` contains shared Home Manager config; `home/modules/*.nix` are imported automatically by `home/default.nix`.
-- `home/shell/` contains shared shell aliases and abbreviations.
+- `home/modules/shell.nix` contains shell aliases and abbreviations shared by fish and zsh.
 
 ## Working Rules
 

@@ -3,6 +3,7 @@
 {
   imports = [
     ../system/codex.nix
+    ../system/home-manager.nix
     ../system/nix.nix
   ];
 
