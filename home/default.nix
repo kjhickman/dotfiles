@@ -18,6 +18,4 @@ in
 
   home.stateVersion = "24.05";
   home.preferXdgDirectories = true;
-
-  programs.home-manager.enable = true;
 }

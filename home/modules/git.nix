@@ -36,11 +36,9 @@
         algorithm = "histogram";
         colorMoved = "plain";
         mnemonicPrefix = true;
-        renames = true;
       };
 
       push = {
-        default = "simple";
         autoSetupRemote = true;
         followTags = true;
       };
