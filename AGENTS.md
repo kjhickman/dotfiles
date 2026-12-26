@@ -1,19 +1,12 @@
 # AGENTS.md
 
-This is my personal Nix flake for macOS and NixOS-WSL machines.
-
-## Map
-
-- `flake.nix` defines `darwinConfigurations.macos` and `nixosConfigurations.wsl`.
-- `darwin/` contains nix-darwin system settings and Homebrew packages.
-- `wsl/` contains NixOS-WSL system settings.
-- `system/` contains system settings shared by `darwin/` and `wsl/`.
-- `pkgs/` contains custom package derivations.
-- `home/` contains shared Home Manager config; `home/modules/*.nix` are imported automatically by `home/default.nix`.
-- `home/modules/shell.nix` contains shell aliases and abbreviations shared by fish and zsh.
+This is my personal Nix flake for macOS and NixOS-WSL machines. `README.md` maps the repo and lists the rebuild commands.
 
 ## Working Rules
 
 - Make surgical changes; this is a personal dotfiles repo, so avoid broad refactors unless asked.
-- Prefer adding platform-specific settings under `darwin/` or `wsl/`; put shared user config under `home/`.
+- Put system settings for one platform in `darwin/` or `wsl/`, and system settings shared by both in `system/`.
+- Put all Home Manager config in `home/`. A module for one platform still goes in `home/modules/`, wrapped in `lib.mkIf pkgs.stdenv.hostPlatform.isDarwin` as `ghostty.nix` does.
 - When adding a Home Manager module, place it in `home/modules/`; it does not need to be manually added to imports.
+- Flake evaluation ignores untracked files, so `git add` a new file before you evaluate or rebuild.
+- `.githooks/pre-commit` evaluates both systems, so a commit that breaks either one fails.
