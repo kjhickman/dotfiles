@@ -37,7 +37,7 @@
     NSGlobalDomain.InitialKeyRepeat = 15;
     NSGlobalDomain.KeyRepeat = 1;
     NSGlobalDomain."com.apple.keyboard.fnState" = true;
-    CustomUserPreferences."com.superlogical.rex"."Workspace.terminalFontName" = "Monaspace Neon";
+    CustomUserPreferences."com.superlogical.rex"."Workspace.terminalFontName" = "Maple Mono";
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;

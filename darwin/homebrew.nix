@@ -24,6 +24,7 @@
       "discord"
       "docker-desktop"
       "font-jetbrains-mono-nerd-font"
+      "font-maple-mono"
       "font-monaspace"
       "freac"
       "garmin-express"
