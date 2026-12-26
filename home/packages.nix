@@ -9,6 +9,18 @@ let
         "--skip=modules::path::tests::relative_path_with_shared_prefix_is_not_tilde"
       ];
   });
+
+  # nixd 2.9.4 doesn't compile against LLVM 23. Remove once nixpkgs includes
+  # https://github.com/NixOS/nixpkgs/pull/606829; evaluation fails here when it does.
+  nixd = pkgs.nixd.override { llvmPackages = pkgs.llvmPackages_21; };
+
+  # TestVersionWithoutHostname starts its own macOS sandbox, which fails inside a Nix build
+  # even with `sandbox = false`. Go only honors the last -skip, so repeat the nixpkgs one.
+  flyctl = pkgs.flyctl.overrideAttrs (
+    lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      checkFlags = [ "-skip=TestSetupGitHubActionsToken|TestVersionWithoutHostname" ];
+    }
+  );
 in
 {
   home.packages =
