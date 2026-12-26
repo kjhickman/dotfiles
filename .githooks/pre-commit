@@ -1,8 +1,17 @@
 #!/bin/sh
 # Format staged .nix files; abort if anything changed so you can review and re-add.
 files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.nix')
-[ -n "$files" ] || exit 0
-nix fmt -- --fail-on-change $files || {
-  echo "pre-commit: reformatted files; review, git add, and commit again." >&2
-  exit 1
-}
+if [ -n "$files" ]; then
+  nix fmt -- --fail-on-change $files || {
+    echo "pre-commit: reformatted files; review, git add, and commit again." >&2
+    exit 1
+  }
+fi
+
+git diff --cached --quiet -- '*.nix' flake.lock && exit 0
+for system in darwinConfigurations.macos.system nixosConfigurations.wsl.config.system.build.toplevel; do
+  nix eval --no-warn-dirty --raw ".#$system.drvPath" >/dev/null || {
+    echo "pre-commit: $system failed to evaluate." >&2
+    exit 1
+  }
+done
