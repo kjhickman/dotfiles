@@ -16,8 +16,8 @@
 
   # Boots under both BIOS and UEFI.
   disko.devices.disk.main = {
-    # Set this to the PC's disk before installing. See README.md.
-    device = "/dev/disk/by-id/CHANGE-ME";
+    # Samsung 970 EVO Plus 2TB. To install on another disk, see README.md.
+    device = "/dev/disk/by-id/nvme-eui.0025385811900312";
     content = {
       type = "gpt";
       partitions = {
