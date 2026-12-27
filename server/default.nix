@@ -5,6 +5,7 @@
     ../system/codex.nix
     ../system/home-manager.nix
     ../system/nix.nix
+    ../system/rust-gc.nix
   ];
 
   networking.hostName = "ironforge";
@@ -92,7 +93,10 @@
 
   environment.systemPackages = [
     pkgs.gcc # rustc links with `cc`
+    pkgs.pkg-config
   ];
+  # lets `cargo install` build crates that need OpenSSL
+  environment.sessionVariables.PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
 
   programs.fish.enable = true;
   programs.fish.shellAbbrs = {
