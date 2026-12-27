@@ -8,11 +8,10 @@
   ];
 
   networking.hostName = "ironforge";
+  time.timeZone = "America/Chicago";
 
-  # Both CPU vendors are on so that this works on any PC without a generated hardware config.
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;
-  hardware.cpu.intel.updateMicrocode = true;
 
   # Boots under both BIOS and UEFI.
   disko.devices.disk.main = {
@@ -49,7 +48,12 @@
   boot.loader.grub = {
     efiSupport = true;
     efiInstallAsRemovable = true;
+    configurationLimit = 5; # /boot only fits about twelve kernels and initrds
   };
+
+  # Reboot after a hang or a kernel panic, because nobody may be home to do it.
+  systemd.settings.Manager.RuntimeWatchdogSec = "30s";
+  boot.kernel.sysctl."kernel.panic" = 10;
 
   zramSwap.enable = true;
 
@@ -67,7 +71,10 @@
 
   users.users.kyle = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "docker"
+      "wheel"
+    ];
     shell = pkgs.fish;
     linger = true; # the Rex server is a user service, which otherwise stops at logout
     openssh.authorizedKeys.keys = [
@@ -75,8 +82,17 @@
     ];
   };
 
-  # kyle starts with no password, only an SSH key.
+  # lets agents rebuild the system, and kyle has no password on a fresh install
   security.sudo.wheelNeedsPassword = false;
+
+  virtualisation.docker = {
+    enable = true;
+    autoPrune.enable = true;
+  };
+
+  environment.systemPackages = [
+    pkgs.gcc # rustc links with `cc`
+  ];
 
   programs.fish.enable = true;
   programs.fish.shellAbbrs = {
@@ -85,6 +101,9 @@
 
   # needed for the tools installed outside Nix
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = [
+    pkgs.icu # .NET crashes without it
+  ];
 
   system.stateVersion = "27.05";
 }

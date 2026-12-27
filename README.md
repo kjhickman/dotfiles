@@ -178,7 +178,20 @@ The fish abbreviation `nsw` expands to the command for the current machine.
    git clone https://github.com/kjhickman/dotfiles.git ~/repos/dotfiles
    ```
 
-10. [Install the tools outside Nix](#install-tools-outside-nix).
+10. Log in to GitHub. Choose SSH, and let `gh` generate a new key and upload it:
+
+    ```
+    gh auth login
+    ```
+
+    `gh` names the key `id_ed25519`, but `home/modules/ssh.nix` uses `github_ed25519` for GitHub, so rename it:
+
+    ```
+    mv ~/.ssh/id_ed25519 ~/.ssh/github_ed25519
+    mv ~/.ssh/id_ed25519.pub ~/.ssh/github_ed25519.pub
+    ```
+
+11. [Install the tools outside Nix](#install-tools-outside-nix).
 
 To update Rex, run `nix flake update rex` and rebuild. A rebuild leaves the running server alone. To move it to the new version, run `systemctl --user restart rex`, which restarts the programs in its sessions.
 
