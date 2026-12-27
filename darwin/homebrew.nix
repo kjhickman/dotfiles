@@ -42,6 +42,7 @@
       "rex-app"
       "slack"
       "steam"
+      "tailscale-app"
       "visual-studio-code"
       "vorssaint"
       # "vlc"
