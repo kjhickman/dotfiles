@@ -9,6 +9,8 @@
     nixos-wsl = {
       url = "github:nix-community/nixos-wsl";
     };
+    disko.url = "github:nix-community/disko";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     ponytail = {
       url = "github:DietrichGebert/ponytail/v4.13.0";
       flake = false;
@@ -29,6 +31,8 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -38,6 +42,7 @@
       nix-homebrew,
       home-manager,
       nixos-wsl,
+      disko,
       ...
     }:
     {
@@ -57,6 +62,16 @@
         modules = [
           ./wsl
           nixos-wsl.nixosModules.wsl
+          home-manager.nixosModules.home-manager
+        ];
+      };
+
+      nixosConfigurations."server" = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./server
+          disko.nixosModules.disko
           home-manager.nixosModules.home-manager
         ];
       };

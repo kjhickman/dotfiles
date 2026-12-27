@@ -9,7 +9,7 @@ if [ -n "$files" ]; then
 fi
 
 git diff --cached --quiet -- '*.nix' flake.lock && exit 0
-for system in darwinConfigurations.macos.system nixosConfigurations.wsl.config.system.build.toplevel; do
+for system in darwinConfigurations.macos.system nixosConfigurations.wsl.config.system.build.toplevel nixosConfigurations.server.config.system.build.toplevel; do
   nix eval --no-warn-dirty --raw ".#$system.drvPath" >/dev/null || {
     echo "pre-commit: $system failed to evaluate." >&2
     exit 1
