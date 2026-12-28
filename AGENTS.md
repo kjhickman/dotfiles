@@ -9,4 +9,14 @@ This is my personal Nix flake for macOS, NixOS-WSL, and NixOS home server machin
 - Put all Home Manager config in `home/`. A module for one platform still goes in `home/modules/`, wrapped in `lib.mkIf pkgs.stdenv.hostPlatform.isDarwin` as `ghostty.nix` does.
 - When adding a Home Manager module, place it in `home/modules/`; it does not need to be manually added to imports.
 - Flake evaluation ignores untracked files, so `git add` a new file before you evaluate or rebuild.
-- `.githooks/pre-commit` evaluates all three systems, so a commit that breaks any of them fails.
+
+## Checks
+
+After changing any `.nix` file or `flake.lock`, format the repo and check that all three systems still evaluate. Nothing runs these for you on commit.
+
+```
+nix fmt
+nix eval --raw '.#darwinConfigurations.macos.system.drvPath'
+nix eval --raw '.#nixosConfigurations.wsl.config.system.build.toplevel.drvPath'
+nix eval --raw '.#nixosConfigurations.server.config.system.build.toplevel.drvPath'
+```

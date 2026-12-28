@@ -12,7 +12,6 @@ A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin 
 - `home/` contains the Home Manager config for all three machines. `home/default.nix` imports every `home/modules/*.nix` file automatically.
 - `home/skills/` contains the agent skills that `home/modules/skills.nix` installs.
 - `pkgs/` contains custom package derivations.
-- `.githooks/pre-commit` formats staged `.nix` files and checks that all three systems still evaluate.
 
 ## Rebuild a machine
 

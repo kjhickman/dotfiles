@@ -6,13 +6,6 @@
       ".DS_Store"
       "**/.claude/settings.local.json"
     ];
-    # Use this repo's tracked hooks (nix fmt on commit) in every clone and worktree.
-    includes = [
-      {
-        condition = "gitdir:~/repos/dotfiles/";
-        contents.core.hooksPath = ".githooks";
-      }
-    ];
     settings = {
       user = {
         name = "Kyle Hickman";
