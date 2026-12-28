@@ -2,10 +2,8 @@
 
 {
   imports = [
-    ../system/codex.nix
-    ../system/home-manager.nix
-    ../system/nix.nix
-    ../system/rust-gc.nix
+    ../shared
+    ../shared/rust-gc.nix
   ];
 
   networking.hostName = "lordaeron-nixos";

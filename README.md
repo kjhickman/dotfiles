@@ -8,7 +8,7 @@ A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin 
 - `darwin/` contains nix-darwin system settings and Homebrew packages.
 - `wsl/` contains NixOS-WSL system settings.
 - `server/` contains NixOS system settings for the home server.
-- `system/` contains system settings shared by `darwin/`, `wsl/`, and `server/`, including the Home Manager setup.
+- `shared/` contains system settings shared by `darwin/`, `wsl/`, and `server/`, including the Home Manager setup. `rust-gc.nix` is only for `wsl/` and `server/`, which import it directly.
 - `home/` contains the Home Manager config for all three machines. `home/default.nix` imports every `home/modules/*.nix` file automatically.
 - `home/skills/` contains the agent skills that `home/modules/skills.nix` installs.
 - `pkgs/` contains custom package derivations.

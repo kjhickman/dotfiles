@@ -5,7 +5,7 @@ This is my personal Nix flake for macOS, NixOS-WSL, and NixOS home server machin
 ## Working Rules
 
 - Make surgical changes; this is a personal dotfiles repo, so avoid broad refactors unless asked.
-- Put system settings for one platform in `darwin/`, `wsl/`, or `server/`, and system settings shared by all three in `system/`.
+- Put system settings for one platform in `darwin/`, `wsl/`, or `server/`, and system settings shared by all three in `shared/`. `shared/default.nix` imports those; a module for only the NixOS machines, like `rust-gc.nix`, also goes in `shared/`, but `wsl/` and `server/` import it directly.
 - Put all Home Manager config in `home/`. A module for one platform still goes in `home/modules/`, wrapped in `lib.mkIf pkgs.stdenv.hostPlatform.isDarwin` as `ghostty.nix` does.
 - When adding a Home Manager module, place it in `home/modules/`; it does not need to be manually added to imports.
 - Flake evaluation ignores untracked files, so `git add` a new file before you evaluate or rebuild.
