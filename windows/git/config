@@ -1,0 +1,55 @@
+[user]
+	name = Kyle Hickman
+	email = kyle@txhickman.com
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+[commit]
+	verbose = true
+[core]
+	editor = edit
+	autocrlf = input
+	fileMode = false
+[help]
+	autocorrect = prompt
+[init]
+	defaultBranch = main
+[tag]
+	sort = version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+	default = current
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+[alias]
+	backdate = "!f() { GIT_AUTHOR_DATE=\"$(date -d \"$1\")\" GIT_COMMITTER_DATE=\"$(date -d \"$1\")\" git commit -m \"$2\"; }; f"
+	co = switch
+	ec = config --global -e
+	up = !git pull --rebase --prune $@ && git submodule update --init --recursive
+	cob = switch -c
+	cm = !git add -A && git commit -m
+	save = !git add -A && git commit -m 'wip'
+	undo = reset HEAD~1 --mixed
+	scorch = clean -xdie *.suo
+	wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard
+	default = !git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@'
+	bclean = "!f() { DEFAULT=$(git default); git branch --merged ${1-$DEFAULT} | grep -v " ${1-$DEFAULT}$" | xargs git branch -d; }; f"
+	bdone = "!f() { DEFAULT=$(git default); git checkout ${1-$DEFAULT} && git up && git bclean ${1-$DEFAULT}; }; f"
+	trigger = commit -m 'Triggering new build' --allow-empty
+	pushu = !git push -u origin HEAD
+	diffshow =  "!f() { git diff $1 ${2-HEAD} --name-status ; }; f"

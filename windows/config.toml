@@ -46,5 +46,7 @@ dotfiles.windows_symlinks = true
 # Windows Terminal can't save from its settings UI through a symlink. See https://github.com/microsoft/terminal/issues/17282.
 "~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = { source = "terminal/settings.json", mode = "copy" }
 "~/AppData/Local/Microsoft/Windows Terminal/Fragments/Custom" = "terminal/fragments"
+"~/.gitconfig" = "git/config"
+"~/.config/git/ignore" = "git/ignore"
 "~/.agents/skills" = { source = "~/repos/dotfiles/home/skills", mode = "symlink-each" }
 "~/.claude/skills" = { source = "~/repos/dotfiles/home/skills", mode = "symlink-each" }
