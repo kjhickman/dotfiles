@@ -1,6 +1,5 @@
 [settings]
-# File symlinks need Developer Mode, so copy instead.
-dotfiles.default_mode = "copy"
+dotfiles.windows_symlinks = true
 
 [bootstrap.packages]
 "winget:Git.Git" = "latest"
@@ -30,5 +29,6 @@ dotfiles.default_mode = "copy"
 
 [dotfiles]
 "~/OneDrive/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = "powershell/Microsoft.PowerShell_profile.ps1"
-"~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = "terminal/settings.json"
+# Windows Terminal can't save from its settings UI through a symlink. See https://github.com/microsoft/terminal/issues/17282.
+"~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = { source = "terminal/settings.json", mode = "copy" }
 "~/AppData/Local/Microsoft/Windows Terminal/Fragments/Custom" = "terminal/fragments"

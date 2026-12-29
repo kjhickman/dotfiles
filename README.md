@@ -203,7 +203,9 @@ To update Rex, run `nix flake update rex` and rebuild. A rebuild leaves the runn
 
 ## Set up Windows
 
-1. In PowerShell, install Scoop, then use it to install mise:
+1. Turn on Developer Mode in Settings, which lets mise create symlinks without administrator rights. Search Settings for "developer mode" to find it.
+
+2. In PowerShell, install Scoop, then use it to install mise:
 
    ```
    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -211,19 +213,19 @@ To update Rex, run `nix flake update rex` and rebuild. A rebuild leaves the runn
    scoop install mise
    ```
 
-2. Clone this repository and apply `windows/`:
+3. Clone this repository and apply `windows/`:
 
    ```
    mise bootstrap --from https://github.com/kjhickman/dotfiles.git --from-dir $HOME\repos\dotfiles --config-dir windows
    ```
 
-   mise clones the repository to `~/repos/dotfiles` and links `~/.config/mise` to `windows/`, so `windows/config.toml` becomes its global config. If Git is missing, mise offers to install it. mise then installs the packages and copies the dotfiles.
+   mise clones the repository to `~/repos/dotfiles` and links `~/.config/mise` to `windows/`, so `windows/config.toml` becomes its global config. If Git is missing, mise offers to install it. mise then installs the packages and links the dotfiles into place.
 
-3. Open a new terminal, so that the new PowerShell profile loads.
+4. Open a new terminal, so that the new PowerShell profile loads.
 
-mise copies the dotfiles instead of linking them. An edit under `windows/` reaches the machine only when you run `mise bootstrap` or `mise dot apply`.
+The dotfiles are symlinks to their sources in `windows/`, so an edit there takes effect without an apply. Windows Terminal's `settings.json` is the exception. Terminal can't save from its settings UI through a symlink, so mise copies that file instead. A change in `windows/terminal/settings.json` reaches Terminal only when you run `mise bootstrap` or `mise dot apply`.
 
-Windows Terminal rewrites `settings.json` when you change a setting in its UI. The next apply prints a warning and overwrites that change. To keep the change, copy it back into the repository before you apply:
+Terminal rewrites `settings.json` when you change a setting in its UI. The next apply prints a warning and overwrites that change. To keep the change, copy it back into the repository before you apply:
 
 ```
 mise dot add ~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
