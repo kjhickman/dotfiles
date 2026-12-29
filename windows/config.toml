@@ -2,9 +2,23 @@
 dotfiles.windows_symlinks = true
 
 [bootstrap.packages]
+"winget:Anomaly.OpenCode.Desktop" = "latest"
+"winget:Anthropic.Claude" = "latest"
+"winget:Blizzard.BattleNet" = "latest"
+"winget:Discord.Discord" = "latest"
+"winget:Docker.DockerDesktop" = "latest"
 "winget:Git.Git" = "latest"
+"winget:Google.Chrome.EXE" = "latest"
+"winget:Google.GoogleDrive" = "latest"
+"winget:JetBrains.Toolbox" = "latest"
 "winget:Microsoft.PowerToys" = "latest"
+"winget:Microsoft.VisualStudioCode" = "latest"
 "winget:Microsoft.WindowsTerminal" = "latest"
+"winget:MullvadVPN.MullvadVPN" = "latest"
+"winget:Obsidian.Obsidian" = "latest"
+"winget:qBittorrent.qBittorrent" = "latest"
+"winget:Valve.Steam" = "latest"
+"winget:xAI.GrokBot" = "latest"
 "scoop:7zip" = "latest"
 "scoop:aws" = "latest"
 "scoop:bat" = "latest"
