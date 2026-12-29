@@ -10,7 +10,7 @@ A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin 
 - `server/` contains NixOS system settings for the home server.
 - `shared/` contains system settings shared by `darwin/`, `wsl/`, and `server/`, including the Home Manager setup. `rust-gc.nix` is only for `wsl/` and `server/`, which import it directly.
 - `home/` contains the Home Manager config for all three machines. `home/default.nix` imports every `home/modules/*.nix` file automatically.
-- `home/skills/` contains the agent skills that `home/modules/skills.nix` installs.
+- `home/skills/` contains the agent skills that `home/modules/skills.nix` installs. On Windows, `windows/config.toml` links them into `~/.agents/skills` and `~/.claude/skills`.
 - `pkgs/` contains custom package derivations.
 - `windows/` contains the Windows config that mise applies. `windows/config.toml` lists the packages to install and the dotfiles to copy, and the folders next to it hold those dotfiles.
 
