@@ -1,0 +1,34 @@
+[settings]
+# File symlinks need Developer Mode, so copy instead.
+dotfiles.default_mode = "copy"
+
+[bootstrap.packages]
+"winget:Git.Git" = "latest"
+"winget:Microsoft.PowerToys" = "latest"
+"winget:Microsoft.WindowsTerminal" = "latest"
+"scoop:7zip" = "latest"
+"scoop:aws" = "latest"
+"scoop:bat" = "latest"
+"scoop:bun" = "latest"
+"scoop:fzf" = "latest"
+"scoop:gh" = "latest"
+"scoop:go" = "latest"
+"scoop:hledger" = "latest"
+"scoop:just" = "latest"
+"scoop:make" = "latest"
+"scoop:nodejs" = "latest"
+"scoop:python" = "latest"
+"scoop:ripgrep" = "latest"
+"scoop:speedtest-cli" = "latest"
+"scoop:starship" = "latest"
+"scoop:terraform" = "latest"
+"scoop:uv" = "latest"
+"scoop:zoxide" = "latest"
+"scoop:nerd-fonts/jetbrains-mono" = "latest"
+"scoop:nerd-fonts/Maple-Mono-NF" = "latest"
+"scoop:nerd-fonts/Monaspace" = "latest"
+
+[dotfiles]
+"~/OneDrive/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = "powershell/Microsoft.PowerShell_profile.ps1"
+"~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = "terminal/settings.json"
+"~/AppData/Local/Microsoft/Windows Terminal/Fragments/Custom" = "terminal/fragments"

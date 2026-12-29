@@ -1,6 +1,6 @@
 # dotfiles
 
-A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin and NixOS manage each system, and Home Manager manages my user config on all of them.
+A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin and NixOS manage each system, and Home Manager manages my user config on all of them. Windows doesn't run Nix, so mise sets it up from `windows/`.
 
 ## Layout
 
@@ -12,6 +12,7 @@ A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin 
 - `home/` contains the Home Manager config for all three machines. `home/default.nix` imports every `home/modules/*.nix` file automatically.
 - `home/skills/` contains the agent skills that `home/modules/skills.nix` installs.
 - `pkgs/` contains custom package derivations.
+- `windows/` contains the Windows config that mise applies. `windows/config.toml` lists the packages to install and the dotfiles to copy, and the folders next to it hold those dotfiles.
 
 ## Rebuild a machine
 
@@ -34,6 +35,12 @@ sudo nixos-rebuild switch --flake ~/repos/dotfiles#server
 ```
 
 The fish abbreviation `nsw` expands to the command for the current machine.
+
+On Windows, run this to pull the repository and apply it:
+
+```
+mise bootstrap --update
+```
 
 ## Set up a new Mac
 
@@ -193,6 +200,38 @@ The fish abbreviation `nsw` expands to the command for the current machine.
 11. [Install the tools outside Nix](#install-tools-outside-nix).
 
 To update Rex, run `nix flake update rex` and rebuild. A rebuild leaves the running server alone. To move it to the new version, run `systemctl --user restart rex`, which restarts the programs in its sessions.
+
+## Set up Windows
+
+1. In PowerShell, install Scoop, then use it to install mise:
+
+   ```
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   irm get.scoop.sh | iex
+   scoop install mise
+   ```
+
+2. Clone this repository and apply `windows/`:
+
+   ```
+   mise bootstrap --from https://github.com/kjhickman/dotfiles.git --from-dir $HOME\repos\dotfiles --config-dir windows
+   ```
+
+   mise clones the repository to `~/repos/dotfiles` and links `~/.config/mise` to `windows/`, so `windows/config.toml` becomes its global config. If Git is missing, mise offers to install it. mise then installs the packages and copies the dotfiles.
+
+3. Open a new terminal, so that the new PowerShell profile loads.
+
+mise copies the dotfiles instead of linking them. An edit under `windows/` reaches the machine only when you run `mise bootstrap` or `mise dot apply`.
+
+Windows Terminal rewrites `settings.json` when you change a setting in its UI. The next apply prints a warning and overwrites that change. To keep the change, copy it back into the repository before you apply:
+
+```
+mise dot add ~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
+```
+
+Deleting an entry from `[bootstrap.packages]` doesn't uninstall the package. Uninstall it with `scoop uninstall` or `winget uninstall`.
+
+The profile target in `windows/config.toml` assumes that OneDrive backs up `Documents`. Without OneDrive, the target is `~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1`.
 
 ## Install tools outside Nix
 
