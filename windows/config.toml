@@ -1,5 +1,25 @@
 [settings]
 dotfiles.windows_symlinks = true
+# aube fails gemini's install when its optional node-pty can't build from source. npm skips it.
+npm.package_manager = "npm"
+
+[tools]
+bun = "latest"
+go = "latest"
+node = "latest"
+python = "latest"
+terraform = "latest"
+aws-cdk = "latest"
+codex = "latest"
+gemini = "latest"
+staticcheck = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+opencode = { version = "latest", auto_update = true }
+"npm:github-artifacts-analyzer" = "latest"
+
+[bootstrap.hooks.post-tools]
+description = "Put mise's shims on the user Path for programs that don't load the PowerShell profile"
+run = 'powershell -NoProfile -ExecutionPolicy Bypass -File "{{ mise_config_dir }}/scripts/add-mise-shims-to-path.ps1"'
 
 [bootstrap.packages]
 "winget:Anomaly.OpenCode.Desktop" = "latest"
@@ -22,19 +42,14 @@ dotfiles.windows_symlinks = true
 "scoop:7zip" = "latest"
 "scoop:aws" = "latest"
 "scoop:bat" = "latest"
-"scoop:bun" = "latest"
 "scoop:fzf" = "latest"
 "scoop:gh" = "latest"
-"scoop:go" = "latest"
 "scoop:hledger" = "latest"
 "scoop:just" = "latest"
 "scoop:make" = "latest"
-"scoop:nodejs" = "latest"
-"scoop:python" = "latest"
 "scoop:ripgrep" = "latest"
 "scoop:speedtest-cli" = "latest"
 "scoop:starship" = "latest"
-"scoop:terraform" = "latest"
 "scoop:uv" = "latest"
 "scoop:zoxide" = "latest"
 "scoop:nerd-fonts/jetbrains-mono" = "latest"
