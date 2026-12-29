@@ -12,7 +12,7 @@ A Nix flake for my macOS, NixOS-WSL, and NixOS home server machines. nix-darwin 
 - `home/` contains the Home Manager config for all three machines. `home/default.nix` imports every `home/modules/*.nix` file automatically.
 - `home/skills/` contains the agent skills that `home/modules/skills.nix` installs. On Windows, `windows/config.toml` links them into `~/.agents/skills` and `~/.claude/skills`.
 - `pkgs/` contains custom package derivations.
-- `windows/` contains the Windows config that mise applies. `windows/config.toml` lists the packages to install and the dotfiles to link, and the folders next to it hold those dotfiles.
+- `windows/` contains the Windows config that mise applies. `windows/config.toml` lists the packages to install, the dotfiles to link, and the dev tools mise installs, and the folders next to it hold those dotfiles.
 - `docs/` contains the guides to set up [a Mac](docs/macos.md), [NixOS-WSL](docs/wsl.md), [the home server](docs/server.md), and [Windows](docs/windows.md), and to [install the tools outside Nix](docs/tools-outside-nix.md).
 
 ## Rebuild a machine
