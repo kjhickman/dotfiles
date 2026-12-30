@@ -27,7 +27,6 @@ in
     settings = {
       enabled_providers = [
         "openai"
-        "github-copilot"
         "opencode-go"
         "google"
         "claude-agent"
@@ -50,7 +49,7 @@ in
                 fast = "claude-agent/haiku#xhigh";
                 workhorse = "claude-agent/opus#xhigh";
                 deep = "claude-agent/fable#xhigh";
-                alt = "github-copilot/gemini-4-neon#xhigh";
+                alt = "openai/gpt-6.2-sol#xhigh";
               in
               {
                 "feature, refactoring" = workhorse;
@@ -67,7 +66,7 @@ in
                 "reflect judgment, divergent, synthesizer" = workhorse;
                 "arena runners" = [
                   workhorse
-                  alt
+                  deep
                 ];
                 "arena cross-judge pool" = [
                   alt
@@ -76,11 +75,11 @@ in
                 "swarm workers" = fast;
                 "architect runners" = [
                   workhorse
-                  alt
+                  deep
                 ];
                 "interrogate reviewers" = [
                   deep
-                  alt
+                  workhorse
                 ];
               };
           };

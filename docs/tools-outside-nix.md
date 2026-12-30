@@ -49,7 +49,7 @@ Set up Claude Code first, because the `claude-agent` provider uses both of its l
 
 ```
 bun install -g --trust @opencode/cli
-opencode auth login github-copilot
+opencode auth login openai
 opencode auth login claude-agent
 opencode auth login opencode-go
 ```
