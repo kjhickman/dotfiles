@@ -16,6 +16,10 @@
         IdentityFile = "~/.ssh/github_ed25519";
         PreferredAuthentications = "publickey";
       };
+      "ironforge" = {
+        User = "kyle";
+        IdentityFile = "~/.ssh/github_ed25519";
+      };
     };
   };
 }

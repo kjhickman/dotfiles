@@ -78,6 +78,7 @@
     linger = true; # the Rex server is a user service, which otherwise stops at logout
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFdODfSvua1/lcgkqpK7MMJTIYRlhHdBtmPp6wRt0YaG"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAjRNm6Y6HYukI30ESEB9m5vnAlS7Zl0z+y34fl/uXYQ" # lordaeron-nixos
     ];
   };
 
