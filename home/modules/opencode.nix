@@ -35,6 +35,7 @@ in
     settings = {
       enabled_providers = [
         "openai"
+        "github-copilot"
         "opencode-go"
         "google"
         "claude-agent"
